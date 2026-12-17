@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sandeep Sony — Structural Health Monitoring · Machine Learning · Data</title>
+  <meta name="claude:search" content="A personal academic and professional portfolio website for a structural health monitoring researcher. Visitors scroll through an about section, current projects, selected publications, a skills toolkit and contact links. Dark, editorial look with a gold accent, an elegant serif and an animated vibration waveform. Also called a personal homepage, CV site or GitHub Pages site." />
+  <meta name="description" content="Dr. Sandeep Sony — PhD in Structural Health Monitoring. Machine learning, signal processing and data engineering for civil infrastructure." />
+  <meta property="og:title" content="Dr. Sandeep Sony" />
+  <meta property="og:description" content="Structural health monitoring, machine learning and data engineering for civil infrastructure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sandeepsony.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M3 16h5l2-8 3 16 3-12 2 6 2-2h9' stroke='%23c8a96e' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808; --surface: #0f0f0f; --border: #1c1c1c; --border-hi: #2a2a2a;
+      --cream: #f0ece4; --cream-dim: #a09a90; --muted: #6a655e;
+      --gold: #c8a96e; --gold-dim: #8a7248; --gold-glow: rgba(200,169,110,0.10);
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body: 'DM Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pad: clamp(24px, 5vw, 72px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: var(--body); font-weight: 300;
+           font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--gold); color: var(--bg); }
+
+    /* NAV */
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; padding: 0 var(--pad);
+          display: flex; align-items: center; justify-content: space-between;
+          border-bottom: 1px solid transparent; transition: background .4s, border-color .4s; }
+    nav.scrolled { background: rgba(8,8,8,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--border); }
+    .logo { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a, .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links a { color: var(--cream-dim); transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    #hero { position: relative; min-height: 100vh; display: flex; align-items: center;
+            padding: 120px var(--pad) 96px; overflow: hidden; }
+    .glow { position: absolute; top: 38%; left: 30%; width: 720px; height: 720px; transform: translate(-50%,-50%);
+            background: radial-gradient(circle, rgba(200,169,110,.07) 0%, transparent 65%); pointer-events: none; }
+    #signal { position: absolute; left: 0; right: 0; bottom: 2%; width: 100%; height: 140px; opacity: .14; pointer-events: none; }
+    #signal path { stroke: var(--gold); stroke-width: 1.2; fill: none; vector-effect: non-scaling-stroke; }
+    .hero-inner { position: relative; max-width: 960px; }
+    .eyebrow { color: var(--gold); margin-bottom: 28px; }
+    h1 { font-family: var(--display); font-weight: 300; font-size: clamp(56px, 9vw, 124px);
+         line-height: .94; letter-spacing: -.02em; margin-bottom: 32px; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .lede { font-size: 17px; color: var(--cream-dim); max-width: 600px; line-height: 1.8; margin-bottom: 48px; }
+    .lede strong { color: var(--cream); font-weight: 400; }
+    .stats { display: flex; gap: 56px; flex-wrap: wrap; margin-bottom: 52px; }
+    .stat-num { font-family: var(--display); font-size: 44px; line-height: 1; }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+           padding: 14px 26px; border: 1px solid var(--border-hi); color: var(--cream-dim);
+           transition: border-color .2s, color .2s, background .2s; }
+    .btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+    .btn.primary:hover { background: transparent; color: var(--gold); }
+    .fade { opacity: 0; transform: translateY(14px); animation: up .8s ease forwards; }
+    .d1 { animation-delay: .25s } .d2 { animation-delay: .45s } .d3 { animation-delay: .65s } .d4 { animation-delay: .85s } .d5 { animation-delay: 1.05s }
+    @keyframes up { to { opacity: 1; transform: none; } }
+
+    /* SECTIONS */
+    section.block { padding: 120px var(--pad); border-top: 1px solid var(--border); }
+    .sec-head { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-bottom: 20px; }
+    .sec-head .label { color: var(--gold); font-size: 10px; letter-spacing: .18em; }
+    .rule { height: 1px; background: var(--border); }
+    h2 { font-family: var(--display); font-weight: 300; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; margin-bottom: 64px; }
+    h2 em { font-style: italic; color: var(--gold); }
+    .intro { max-width: 720px; color: var(--cream-dim); margin: -36px 0 64px; }
+
+    /* ABOUT */
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; }
+    .about p { color: var(--cream-dim); margin-bottom: 20px; max-width: 620px; }
+    .about p strong { color: var(--cream); font-weight: 400; }
+    .facts { border-top: 1px solid var(--border); }
+    .fact { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .fact dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .fact dd { color: var(--cream); font-size: 15px; }
+
+    /* WORK CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); padding: 1px 0 0 1px; }
+    .card { background: var(--bg); padding: 40px 36px; position: relative; transition: background .3s;
+            border: 1px solid var(--border); margin: -1px 0 0 -1px; }
+    .card::before { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 0; background: var(--gold); transition: height .4s ease; }
+    .card:hover { background: rgba(200,169,110,.03); }
+    .card:hover::before { height: 100%; }
+    .card .label { color: var(--gold); font-size: 10px; margin-bottom: 18px; display: block; }
+    .card h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; margin-bottom: 14px; }
+    .card p { font-size: 14px; color: var(--cream-dim); line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+           border: 1px solid var(--border-hi); padding: 4px 10px; }
+
+    /* PUBLICATIONS */
+    .pub { display: grid; grid-template-columns: 64px 1fr; gap: 0 32px; padding: 34px 0; border-bottom: 1px solid var(--border); transition: background .2s; }
+    .pub:first-child { border-top: 1px solid var(--border); }
+    .pub:hover { background: rgba(200,169,110,.025); }
+    .idx { font-family: var(--display); font-size: 48px; line-height: 1; color: var(--border-hi); transition: color .2s; user-select: none; }
+    .pub:hover .idx { color: var(--gold-dim); }
+    .meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .journal { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .year { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .type { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border-hi); padding: 2px 8px; }
+    .pub-title { font-family: var(--display); font-size: clamp(19px, 2.2vw, 24px); font-weight: 400; line-height: 1.3; margin-bottom: 8px; }
+    .authors { font-size: 13px; color: var(--cream-dim); margin-bottom: 12px; }
+    .authors strong { color: var(--cream); font-weight: 400; }
+    .plink { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--gold-dim); }
+    .plink:hover { opacity: .7; }
+    .more { margin-top: 48px; }
+
+    /* TOOLKIT */
+    .tool-rows { border-top: 1px solid var(--border); }
+    .tool-row { display: grid; grid-template-columns: 240px 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+    .tool-row h4 { font-family: var(--display); font-weight: 400; font-size: 24px; }
+    .tool-row .tags { margin-top: 0; }
+    .tool-row .tag { color: var(--cream-dim); }
+
+    /* CONTACT */
+    #contact h2 { margin-bottom: 28px; }
+    .contact-lede { color: var(--cream-dim); max-width: 560px; margin-bottom: 40px; }
+
+    footer { padding: 40px var(--pad); border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer span { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .nav-links { gap: 18px; } .nav-links li.hide-sm { display: none; }
+      .about { grid-template-columns: 1fr; gap: 48px; }
+      .tool-row { grid-template-columns: 1fr; gap: 12px; }
+      .pub { grid-template-columns: 40px 1fr; gap: 0 16px; } .idx { font-size: 30px; }
+      .stats { gap: 32px; }
+      section.block { padding: 88px var(--pad); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fade, .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#hero">S·SONY</a>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li class="hide-sm"><a href="#toolkit">Toolkit</a></li>
+    <li class="hide-sm"><a href="#contact">Contact</a></li>
+    <li><a href="https://scholar.google.ca/citations?user=02FE77oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar ↗</a></li>
+  </ul>
+</nav>
+
+<header id="hero">
+  <div class="glow"></div>
+  <svg id="signal" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path id="signal-path" d="M0 80H1440"/></svg>
+  <div class="hero-inner">
+    <p class="label eyebrow fade d1">PhD · Structural Health Monitoring</p>
+    <h1 class="fade d2">Dr. Sandeep<br><em>Sony</em></h1>
+    <p class="lede fade d3">
+      I turn sensor and inspection data from civil infrastructure into decisions engineers can trust —
+      combining <strong>structural engineering</strong>, <strong>machine learning</strong> and
+      <strong>data engineering</strong>.
+    </p>
+    <div class="stats fade d4">
+      <div><div class="stat-num">1,600<span>+</span></div><div class="stat-label">Citations</div></div>
+      <div><div class="stat-num">PhD</div><div class="stat-label">Civil &amp; Env. Eng.</div></div>
+      <div><div class="stat-num">PMP<span>.</span></div><div class="stat-label">Certified, 2026</div></div>
+    </div>
+    <div class="cta fade d5">
+      <a class="btn primary" href="#work">Current work</a>
+      <a class="btn" href="https://scholar.google.ca/citations?user=02FE77oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a class="btn" href="https://github.com/sandeepsony" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="about">
+  <div class="sec-head reveal"><span class="label">01 / About</span><div class="rule"></div></div>
+  <h2 class="reveal">Engineer first,<br><em>data scientist</em> by method</h2>
+  <div class="about">
+    <div class="reveal">
+      <p>
+        My doctoral research at <strong>Western University</strong> focused on how bridges and buildings
+        reveal damage through their vibrations — and how to read those signals reliably. That work spans
+        time–frequency signal processing, deep learning for damage detection, and distribution-free
+        uncertainty quantification.
+      </p>
+      <p>
+        Today I build the full pipeline around that science: ingesting messy, decades-long infrastructure
+        records, modelling them, and shipping results that hold up to audit. I'm moving toward
+        <strong>data engineering, data science and analytics engineering</strong> roles, and I'm
+        increasingly interested in how AI should be <strong>governed</strong> when it informs
+        safety-critical engineering decisions.
+      </p>
+      <p>
+        Before and alongside research, I worked in construction management — so I know what a model has
+        to look like to be useful on a real project.
+      </p>
+    </div>
+    <dl class="facts reveal">
+      <div class="fact"><dt>Degree</dt><dd>PhD, Civil &amp; Environmental Engineering — Western University</dd></div>
+      <div class="fact"><dt>Specialty</dt><dd>Structural health monitoring, signal processing, ML for infrastructure</dd></div>
+      <div class="fact"><dt>Certification</dt><dd>Project Management Professional (PMP), 2026</dd></div>
+      <div class="fact"><dt>Industry</dt><dd>Construction management</dd></div>
+      <div class="fact"><dt>Based in</dt><dd>Canada</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="sec-head reveal"><span class="label">02 / Current work</span><div class="rule"></div></div>
+  <h2 class="reveal">What I'm<br><em>building now</em></h2>
+  <div class="grid">
+    <article class="card reveal">
+      <span class="label">// Bridge deterioration</span>
+      <h3>Forecasting U.S. bridge condition from 30+ years of NBI data</h3>
+      <p>Time-consistent deterioration forecasting on the National Bridge Inventory (1992–2024), including
+         the shift to 48-month inspection intervals and the SNBI transition — plus a pipeline for the
+         federal NHS bridge-condition performance measure.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">LightGBM</span><span class="tag">SHAP</span><span class="tag">Tabular ML</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="label">// AI governance</span>
+      <h3>Governing AI-assisted bridge condition assessment</h3>
+      <p>A policy brief on how agencies should audit, bound and document machine-learning tools before they
+         influence inspection and maintenance decisions on public bridges.</p>
+      <div class="tags"><span class="tag">AI Safety</span><span class="tag">Policy</span><span class="tag">Assurance</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="label">// Bridge monitoring</span>
+      <h3>Neural operators for bridge weigh-in-motion</h3>
+      <p>Learning the mapping from strain response to vehicle loads on a single instrumented bridge,
+         using field data from the University of Manitoba BWIM system.</p>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">Neural Operators</span><span class="tag">BWIM</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="label">// Damage diagnosis</span>
+      <h3>Damage detection on the Z24 benchmark bridge</h3>
+      <p>State-space sequence models and graph networks for damage detection and localization across the
+         Z24 progressive-damage scenarios, with model updating for physical interpretability.</p>
+      <div class="tags"><span class="tag">Mamba</span><span class="tag">GNN</span><span class="tag">FEMU</span></div>
+    </article>
+    <article class="card reveal">
+      <span class="label">// Writing</span>
+      <h3>SQL Interview Mastery</h3>
+      <p>A self-authored PostgreSQL interview-preparation book, typeset in LaTeX — window functions, query
+         planning and analytics patterns worked through problem by problem.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">LaTeX</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="sec-head reveal"><span class="label">03 / Research</span><div class="rule"></div></div>
+  <h2 class="reveal">Selected<br><em>publications</em></h2>
+  <div>
+    <div class="pub reveal"><div class="idx">01</div><div>
+      <div class="meta"><span class="journal">Structural Control &amp; Health Monitoring</span><span class="year">2019</span><span class="type">Review</span></div>
+      <div class="pub-title">A literature review of next-generation smart sensing technology in structural health monitoring</div>
+      <div class="authors"><strong>S. Sony</strong>, S. Laventure, A. Sadhu</div>
+      <a class="plink" href="https://doi.org/10.1002/stc.2321" target="_blank" rel="noopener">DOI ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">02</div><div>
+      <div class="meta"><span class="journal">Engineering Structures</span><span class="year">2021</span><span class="type">Review</span></div>
+      <div class="pub-title">A systematic review of convolutional neural network-based structural condition assessment techniques</div>
+      <div class="authors"><strong>S. Sony</strong>, K. Dunphy, A. Sadhu, M. Capretz</div>
+      <a class="plink" href="https://www.researchgate.net/publication/347839651" target="_blank" rel="noopener">Full text ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">03</div><div>
+      <div class="meta"><span class="journal">Structures</span><span class="year">2021</span><span class="type">Article</span></div>
+      <div class="pub-title">Vibration-based multiclass damage detection and localization using long short-term memory networks</div>
+      <div class="authors"><strong>S. Sony</strong>, S. Gamage, A. Sadhu, J. Samarabandu</div>
+      <a class="plink" href="https://www.researchgate.net/publication/354906534" target="_blank" rel="noopener">Full text ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">04</div><div>
+      <div class="meta"><span class="journal">J. Computing in Civil Engineering (ASCE)</span><span class="year">2022</span><span class="type">Article</span></div>
+      <div class="pub-title">Multiclass damage identification in a full-scale bridge using optimally tuned one-dimensional convolutional neural network</div>
+      <div class="authors"><strong>S. Sony</strong>, S. Gamage, A. Sadhu, J. Samarabandu</div>
+      <a class="plink" href="https://www.researchgate.net/publication/354906307" target="_blank" rel="noopener">Full text ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">05</div><div>
+      <div class="meta"><span class="journal">Journal of Sound and Vibration</span><span class="year">2020</span><span class="type">Article</span></div>
+      <div class="pub-title">Synchrosqueezing transform-based identification of time-varying structural systems using multi-sensor data</div>
+      <div class="authors"><strong>S. Sony</strong>, A. Sadhu</div>
+      <a class="plink" href="https://www.researchgate.net/publication/343002009" target="_blank" rel="noopener">View ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">06</div><div>
+      <div class="meta"><span class="journal">Journal of Vibration and Control</span><span class="year">2021</span><span class="type">Article</span></div>
+      <div class="pub-title">Multivariate empirical mode decomposition–based structural damage localization using limited sensors</div>
+      <div class="authors"><strong>S. Sony</strong>, A. Sadhu</div>
+      <a class="plink" href="https://www.researchgate.net/publication/350585166" target="_blank" rel="noopener">Full text ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">07</div><div>
+      <div class="meta"><span class="journal">Journal of Vibration and Control</span><span class="year">2019</span><span class="type">Article</span></div>
+      <div class="pub-title">Evaluation of progressive damage in structures using tensor decomposition-based wavelet analysis</div>
+      <div class="authors">A. Sadhu, <strong>S. Sony</strong>, P. Friesen</div>
+      <a class="plink" href="https://www.researchgate.net/publication/334404250" target="_blank" rel="noopener">View ↗</a>
+    </div></div>
+    <div class="pub reveal"><div class="idx">08</div><div>
+      <div class="meta"><span class="journal">CSCE Annual Conference</span><span class="year">2018</span><span class="type">Conference</span></div>
+      <div class="pub-title">A newer time-frequency decomposition-based modal identification technique for structures</div>
+      <div class="authors">M. Lazhari, <strong>S. Sony</strong>, A. Sadhu</div>
+      <a class="plink" href="https://www.researchgate.net/publication/345687345" target="_blank" rel="noopener">View ↗</a>
+    </div></div>
+  </div>
+  <div class="more reveal"><a class="btn" href="https://scholar.google.ca/citations?user=02FE77oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar ↗</a></div>
+</section>
+
+<section class="block" id="toolkit">
+  <div class="sec-head reveal"><span class="label">04 / Toolkit</span><div class="rule"></div></div>
+  <h2 class="reveal">How I<br><em>work</em></h2>
+  <div class="tool-rows">
+    <div class="tool-row reveal"><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Rust</span><span class="tag">MATLAB</span><span class="tag">LaTeX</span></div></div>
+    <div class="tool-row reveal"><h4>Data engineering</h4><div class="tags"><span class="tag">dbt</span><span class="tag">Snowflake</span><span class="tag">Dagster</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS</span></div></div>
+    <div class="tool-row reveal"><h4>Machine learning</h4><div class="tags"><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">LightGBM</span><span class="tag">SHAP</span><span class="tag">Time-series</span><span class="tag">Graph networks</span></div></div>
+    <div class="tool-row reveal"><h4>Signal processing</h4><div class="tags"><span class="tag">Synchrosqueezing</span><span class="tag">Empirical mode decomposition</span><span class="tag">Wavelets</span><span class="tag">Modal identification</span></div></div>
+    <div class="tool-row reveal"><h4>Engineering &amp; delivery</h4><div class="tags"><span class="tag">Structural dynamics</span><span class="tag">Finite-element model updating</span><span class="tag">PMP</span><span class="tag">Construction management</span></div></div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="sec-head reveal"><span class="label">05 / Contact</span><div class="rule"></div></div>
+  <h2 class="reveal">Let's <em>talk</em></h2>
+  <p class="contact-lede reveal">Open to data engineering, data science and analytics engineering roles, and to research collaborations on infrastructure data and AI assurance.</p>
+  <div class="cta reveal">
+    <a class="btn primary" href="https://github.com/sandeepsony" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="https://scholar.google.ca/citations?user=02FE77oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+    <a class="btn" href="https://orcid.org/0000-0002-4818-9928" target="_blank" rel="noopener">ORCID ↗</a>
+    <a class="btn" href="https://www.researchgate.net/scientific-contributions/Sandeep-Sony-2152212182" target="_blank" rel="noopener">ResearchGate ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="yr">2026</span> Sandeep Sony</span>
+  <span>sandeepsony.github.io</span>
+</footer>
+
+<script>
+  // Signature: damped free-vibration bursts, like impulse responses recorded on a bridge deck
+  (function () {
+    const W = 1440, H = 160, mid = 80, pts = [];
+    const bursts = [[90, 1, 0.9], [420, .75, 1.2], [760, 1, .8], [1100, .6, 1.4]];
+    for (let x = 0; x <= W; x += 2) {
+      let y = Math.sin(x * 0.21) * 1.2 + Math.sin(x * 0.53) * 0.8;  // ambient noise floor
+      for (const [x0, a, f] of bursts) {
+        const t = x - x0;
+        if (t >= 0) y += 62 * a * Math.exp(-t / 70) * Math.sin(t * 0.16 * f) * (1 + 0.35 * Math.sin(t * 0.047));
+      }
+      pts.push((x ? 'L' : 'M') + x + ' ' + (mid - y).toFixed(1));
+    }
+    const p = document.getElementById('signal-path');
+    p.setAttribute('d', pts.join(''));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 4.5s cubic-bezier(.4,0,.2,1) .6s';
+      p.style.strokeDashoffset = 0;
+    }
+  })();
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
