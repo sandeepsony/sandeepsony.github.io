@@ -88,6 +88,10 @@
     .fact { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
     .fact dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
     .fact dd { color: var(--cream); font-size: 15px; }
+    .inline-link { border-bottom: 1px solid var(--gold-dim); transition: color .2s; }
+    .inline-link:hover { color: var(--gold); }
+    .stat-link { display: block; transition: opacity .2s; }
+    .stat-link:hover .stat-label { color: var(--gold); }
 
     /* WORK CARDS */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); padding: 1px 0 0 1px; }
@@ -179,7 +183,7 @@
     <div class="stats fade d4">
       <div><div class="stat-num">1,600<span>+</span></div><div class="stat-label">Citations</div></div>
       <div><div class="stat-num">PhD</div><div class="stat-label">Civil &amp; Env. Eng.</div></div>
-      <div><div class="stat-num">PMP<span>.</span></div><div class="stat-label">Certified, 2026</div></div>
+      <a class="stat-link" href="https://www.credly.com/badges/806da126-29ed-4225-85ae-205fb2e4dbfb/public_url" target="_blank" rel="noopener" title="Verify PMP credential on Credly"><div class="stat-num">PMP<span>.</span></div><div class="stat-label">Certified, 2026 ↗</div></a>
     </div>
     <div class="cta fade d5">
       <a class="btn primary" href="#work">Current work</a>
@@ -215,7 +219,7 @@
     <dl class="facts reveal">
       <div class="fact"><dt>Degree</dt><dd>PhD, Civil &amp; Environmental Engineering — Western University</dd></div>
       <div class="fact"><dt>Specialty</dt><dd>Structural health monitoring, signal processing, ML for infrastructure</dd></div>
-      <div class="fact"><dt>Certification</dt><dd>Project Management Professional (PMP), 2026</dd></div>
+      <div class="fact"><dt>Certification</dt><dd><a class="inline-link" href="https://www.credly.com/badges/806da126-29ed-4225-85ae-205fb2e4dbfb/public_url" target="_blank" rel="noopener">Project Management Professional (PMP), 2026 ↗</a></dd></div>
       <div class="fact"><dt>Industry</dt><dd>Construction management</dd></div>
       <div class="fact"><dt>Based in</dt><dd>Canada</dd></div>
     </dl>
@@ -340,6 +344,7 @@
   <div class="cta reveal">
     <a class="btn primary" href="https://github.com/sandeepsony" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn" href="https://scholar.google.ca/citations?user=02FE77oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+    <a class="btn" href="https://www.credly.com/badges/806da126-29ed-4225-85ae-205fb2e4dbfb/public_url" target="_blank" rel="noopener">PMP badge ↗</a>
     <a class="btn" href="https://orcid.org/0000-0002-4818-9928" target="_blank" rel="noopener">ORCID ↗</a>
     <a class="btn" href="https://www.researchgate.net/scientific-contributions/Sandeep-Sony-2152212182" target="_blank" rel="noopener">ResearchGate ↗</a>
   </div>
